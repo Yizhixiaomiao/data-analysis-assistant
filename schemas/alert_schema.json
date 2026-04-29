@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Alert Rules Configuration",
+  "type": "object",
+  "required": ["alert_rules"],
+  "properties": {
+    "alert_rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "condition", "level", "message"],
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "condition": {
+            "oneOf": [
+              {
+                "type": "object",
+                "required": ["column", "operator", "value"],
+                "properties": {
+                  "column": {"type": "string"},
+                  "operator": {"type": "string", "enum": [">", "<", ">=", "<=", "==", "!=", "in"]},
+                  "value": {},
+                  "value_type": {"type": "string", "enum": ["literal", "expression"]}
+                }
+              },
+              {
+                "type": "object",
+                "required": ["type", "logic", "sub_conditions"],
+                "properties": {
+                  "type": {"type": "string", "const": "composite"},
+                  "logic": {"type": "string", "enum": ["and", "or"]},
+                  "sub_conditions": {
+                    "type": "array",
+                    "items": {"$ref": "#/properties/alert_rules/items/properties/condition/oneOf[0]"}
+                  }
+                }
+              }
+            ]
+          },
+          "level": {"type": "string", "enum": ["danger", "warning", "info"]},
+          "message": {"type": "string"}
+        }
+      }
+    }
+  }
+}

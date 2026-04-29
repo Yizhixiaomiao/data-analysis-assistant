@@ -1,0 +1,120 @@
+{
+  "preset_name": "销售分析方案",
+  "description": "适用于月度/季度销售数据分析",
+  "charts": [
+    {
+      "id": "chart_001",
+      "name": "销售额月度趋势",
+      "type": "line",
+      "x_axis": "月份",
+      "y_axis": ["销售额"],
+      "y2_axis": [],
+      "group_by": "",
+      "aggregation": "sum",
+      "sort": "x_axis_order",
+      "top_n": 0,
+      "filter": "",
+      "show_data_labels": true,
+      "target_line": null,
+      "mark_anomaly": true,
+      "color_scheme": "weihua_blue",
+      "notes": "展示各月销售额走势"
+    },
+    {
+      "id": "chart_002",
+      "name": "各区域销售额对比",
+      "type": "bar",
+      "x_axis": "区域",
+      "y_axis": ["销售额"],
+      "y2_axis": [],
+      "group_by": "",
+      "aggregation": "sum",
+      "sort": "y_desc",
+      "top_n": 8,
+      "filter": "",
+      "show_data_labels": true,
+      "target_line": null,
+      "mark_anomaly": false,
+      "color_scheme": "weihua_multi",
+      "notes": "区域销售额排名对比"
+    },
+    {
+      "id": "chart_003",
+      "name": "TOP10客户贡献",
+      "type": "doughnut",
+      "x_axis": "客户名称",
+      "y_axis": ["销售额"],
+      "y2_axis": [],
+      "group_by": "",
+      "aggregation": "sum",
+      "sort": "y_desc",
+      "top_n": 10,
+      "filter": "",
+      "show_data_labels": true,
+      "target_line": null,
+      "mark_anomaly": false,
+      "color_scheme": "weihua_multi",
+      "notes": "客户销售额贡献占比"
+    },
+    {
+      "id": "chart_004",
+      "name": "产品销售额对比",
+      "type": "stacked_bar",
+      "x_axis": "月份",
+      "y_axis": ["销售额"],
+      "y2_axis": [],
+      "group_by": "产品型号",
+      "aggregation": "sum",
+      "sort": "x_axis_order",
+      "top_n": 0,
+      "filter": "",
+      "show_data_labels": false,
+      "target_line": null,
+      "mark_anomaly": false,
+      "color_scheme": "weihua_multi",
+      "notes": "按产品分组的月度销售额堆叠"
+    },
+    {
+      "id": "chart_005",
+      "name": "销售额与利润率趋势",
+      "type": "combo",
+      "x_axis": "月份",
+      "y_axis": ["销售额"],
+      "y2_axis": ["利润率"],
+      "group_by": "",
+      "aggregation": "sum",
+      "sort": "x_axis_order",
+      "top_n": 0,
+      "filter": "",
+      "show_data_labels": false,
+      "target_line": null,
+      "mark_anomaly": true,
+      "color_scheme": "weihua_blue",
+      "notes": "左轴柱状图显示销售额，右轴折线图显示利润率"
+    }
+  ],
+  "alert_rules": [
+    {
+      "id": "rule_001",
+      "name": "环比大幅下降",
+      "condition": {
+        "column": "环比",
+        "operator": "<",
+        "value": -20
+      },
+      "level": "danger",
+      "message": "环比下降超过20%"
+    },
+    {
+      "id": "rule_002",
+      "name": "同比大幅下降",
+      "condition": {
+        "column": "同比",
+        "operator": "<",
+        "value": -15
+      },
+      "level": "warning",
+      "message": "同比下降超过15%"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Chart Configuration",
+  "type": "object",
+  "required": ["id", "name", "type", "x_axis", "y_axis", "aggregation"],
+  "properties": {
+    "id": {"type": "string"},
+    "name": {"type": "string"},
+    "type": {
+      "type": "string",
+      "enum": ["line", "bar", "stacked_bar", "horizontal_bar", "pie", "doughnut", "scatter", "area", "radar", "box", "heatmap", "combo"]
+    },
+    "x_axis": {"type": "string"},
+    "y_axis": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "y2_axis": {"type": "array", "items": {"type": "string"}},
+    "group_by": {"type": "string"},
+    "aggregation": {"type": "string", "enum": ["sum", "mean", "count", "max", "min", "median"]},
+    "sort": {"type": "string", "enum": ["x_axis_order", "y_asc", "y_desc"]},
+    "top_n": {"type": "integer", "minimum": 0},
+    "filter": {"type": "string"},
+    "show_data_labels": {"type": "boolean"},
+    "target_line": {"type": "number"},
+    "mark_anomaly": {"type": "boolean"},
+    "color_scheme": {"type": "string"},
+    "notes": {"type": "string"}
+  }
+}
